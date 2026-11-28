@@ -696,7 +696,7 @@ abstract final class Pref {
       _setting.get(SettingBoxKey.enableVerticalExpand, defaultValue: false);
 
   static double get defaultTextScale =>
-      _setting.get(SettingBoxKey.defaultTextScale, defaultValue: 1.0);
+      _setting.get(SettingBoxKey.defaultTextScale, defaultValue: 0.92);
 
   static double get uiScale =>
       _setting.get(SettingBoxKey.uiScale, defaultValue: 1.0);
@@ -753,7 +753,7 @@ abstract final class Pref {
 
   static bool get dynamicColor =>
       !Platform.isIOS &&
-      _setting.get(SettingBoxKey.dynamicColor, defaultValue: true);
+      _setting.get(SettingBoxKey.dynamicColor, defaultValue: false);
 
   static bool get enableSystemProxy =>
       _setting.get(SettingBoxKey.enableSystemProxy, defaultValue: false);

@@ -14,3 +14,6 @@ key.properties
 
 /build
 /.kotlin
+
+key.properties
+key.jks

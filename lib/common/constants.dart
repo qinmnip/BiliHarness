@@ -1,6 +1,9 @@
 abstract final class Constants {
-  static const appName = 'PiliPlus';
+  static const appName = 'BiliHarness';
   static const sourceCodeUrl = 'https://github.com/bggRGjQaUbCoE/PiliPlus';
+  // Fork repo used by the in-app update check. Replace YOUR_USERNAME with the
+  // real GitHub owner once the repository is pushed.
+  static const forkRepoUrl = 'https://github.com/YOUR_USERNAME/BiliHarness';
 
   // 27eb53fc9058f8c3  移动端 Android
   // 4409e2ce8ffd12b8  HD版

@@ -88,6 +88,8 @@ class _AboutPageState extends State<AboutPage> {
     final subTitleStyle = TextStyle(fontSize: 13, color: outline);
     final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
+    // 仓库首次发布前 forkRepoUrl 为占位符，相关入口禁用并显示基于上游的说明
+    final isPlaceholderRepo = Constants.forkRepoUrl.contains('YOUR_USERNAME');
     return SimpleScaffold(
       appBar: showAppBar ? AppBar(title: const Text('关于')) : null,
       body: ListView(
@@ -156,9 +158,11 @@ Commit Hash: ${BuildConfig.commitHash}''',
               style: const TextStyle(fontSize: 14),
             ),
             leading: const Icon(Icons.info_outline),
-            onTap: () => PageUtils.launchURL(
-              '${Constants.sourceCodeUrl}/commit/${BuildConfig.commitHash}',
-            ),
+            onTap: isPlaceholderRepo
+                ? null
+                : () => PageUtils.launchURL(
+                    '${Constants.forkRepoUrl}/commit/${BuildConfig.commitHash}',
+                  ),
             onLongPress: () => Utils.copyText(BuildConfig.commitHash),
             onSecondaryTap: PlatformUtils.isMobile
                 ? null
@@ -170,10 +174,17 @@ Commit Hash: ${BuildConfig.commitHash}''',
             color: theme.colorScheme.outlineVariant,
           ),
           ListTile(
-            onTap: () => PageUtils.launchURL(Constants.sourceCodeUrl),
+            onTap: isPlaceholderRepo
+                ? null
+                : () => PageUtils.launchURL(Constants.forkRepoUrl),
             leading: const Icon(Icons.code),
             title: const Text('Source Code'),
-            subtitle: Text(Constants.sourceCodeUrl, style: subTitleStyle),
+            subtitle: Text(
+              isPlaceholderRepo
+                  ? '基于 PiliPlus 2.2.1 修改（GPL-3.0）· 仓库地址待发布'
+                  : Constants.forkRepoUrl,
+              style: subTitleStyle,
+            ),
           ),
           if (Platform.isAndroid)
             ListTile(
@@ -183,10 +194,15 @@ Commit Hash: ${BuildConfig.commitHash}''',
               trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
             ),
           ListTile(
-            onTap: () =>
-                PageUtils.launchURL('${Constants.sourceCodeUrl}/issues'),
+            onTap: isPlaceholderRepo
+                ? null
+                : () =>
+                      PageUtils.launchURL('${Constants.forkRepoUrl}/issues'),
             leading: const Icon(Icons.feedback_outlined),
             title: const Text('问题反馈'),
+            subtitle: isPlaceholderRepo
+                ? Text('仓库发布后开放', style: subTitleStyle)
+                : null,
             trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
           ),
           ListTile(

@@ -152,3 +152,5 @@ dist
 test*
 !/test/
 !/test/**
+
+pili_release.json
