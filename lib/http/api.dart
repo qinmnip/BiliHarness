@@ -410,9 +410,9 @@ abstract final class Api {
   // 黑名单
   static const String blackList = '/x/relation/blacks';
 
-  // github 获取最新版（本项目 fork 仓库；推送后把 YOUR_USERNAME 换成真实用户名）
+  // github 获取最新版（本项目 fork 仓库）
   static const String latestApp =
-      'https://api.github.com/repos/YOUR_USERNAME/BiliHarness/releases';
+      'https://api.github.com/repos/qinmnip/BiliHarness/releases';
 
   // 多少人在看
   // https://api.bilibili.com/x/player/online/total?aid=913663681&cid=1203559746&bvid=BV1MM4y1s7NZ&ts=56427838
