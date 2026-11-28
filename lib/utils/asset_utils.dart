@@ -55,14 +55,12 @@ abstract final class AssetUtils {
     }
 
     for (final file in files) {
+      // Always overwrite so shader updates shipped with a new APK version
+      // actually reach the player (the old existence-skip kept stale files).
       final targetFile = File(path.join(dst, file));
-      if (targetFile.existsSync()) {
-        continue;
-      }
-
       try {
         final data = await rootBundle.load('$src/$file');
-        await targetFile.writeAsBytes(data.buffer.asUint8List());
+        await targetFile.writeAsBytes(data.buffer.asUint8List(), mode: FileMode.write);
       } catch (_) {}
     }
     return dst;
